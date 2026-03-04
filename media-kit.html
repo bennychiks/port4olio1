@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Kit — Brand Identity Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0f0f0f;
+    --card: #141414;
+    --border: #232323;
+    --gold: #C9A84C;
+    --gold-light: #e8c97a;
+    --white: #f5f0e8;
+    --muted: #888;
+    --accent: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: var(--muted);
+    margin: 24px 0 48px;
+    max-width: 500px;
+    line-height: 1.5;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-contact {
+    position: absolute;
+    right: 0; top: 80px;
+    writing-mode: vertical-rl;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .hero-contact a { color: var(--gold); text-decoration: none; }
+
+  /* ── SECTION HEADERS ── */
+  .section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 52px);
+    letter-spacing: 0.04em;
+    color: var(--white);
+    flex: 1;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .about-photo-placeholder {
+    aspect-ratio: 3/4;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-photo-placeholder:hover { border-color: var(--gold); background: #1a1a14; }
+  .about-photo-placeholder .upload-icon { font-size: 32px; opacity: 0.4; }
+
+  .about-bio { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+
+  .bio-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #aaa;
+  }
+
+  .bio-text strong { color: var(--white); font-weight: 500; }
+
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+  .pill {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .pill:hover { border-color: var(--gold); color: var(--gold); }
+  .pill.gold { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { background: #181818; }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon { font-size: 28px; margin-bottom: 4px; }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .service-price {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 15px;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .portfolio-item {
+    aspect-ratio: 4/3;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-item:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16/7;
+  }
+
+  .portfolio-item:hover { border-color: var(--gold); }
+  .portfolio-item .upload-icon { font-size: 36px; opacity: 0.25; }
+
+  .portfolio-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 32px 20px 16px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .portfolio-item:hover .portfolio-label { opacity: 1; }
+
+  .portfolio-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  /* ── BRANDS ── */
+  .brands-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 32px;
+  }
+
+  .brand-item {
+    background: var(--card);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    transition: background 0.3s;
+  }
+  .brand-item:hover { background: #181818; }
+
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  .brand-type {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .brand-deliverable {
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bbb;
+  }
+  .testimonial-quote::before { content: '\201C'; color: var(--gold); font-size: 40px; line-height: 0; vertical-align: -14px; margin-right: 4px; }
+
+  .testimonial-author {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .author-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .author-role {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 80px 0 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 90px);
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+
+  .cta-title em {
+    font-style: normal;
+    -webkit-text-stroke: 1px var(--gold);
+    color: transparent;
+  }
+
+  .cta-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FILE UPLOAD AREA ── */
+  .upload-zone {
+    border: 1px dashed var(--border);
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 24px;
+    position: relative;
+  }
+  .upload-zone:hover { border-color: var(--gold); background: rgba(201,168,76,0.03); }
+  .upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%; height: 100%;
+  }
+  .upload-zone-text {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .upload-zone-text span { color: var(--gold); }
+  .upload-zone-sub { font-size: 11px; color: #444; margin-top: 4px; }
+
+  .uploaded-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  .uploaded-file {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .uploaded-file .remove {
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .uploaded-file .remove:hover { color: #c00; }
+
+  /* ── PHOTO UPLOAD ── */
+  .photo-upload-wrapper { position: relative; }
+  .photo-upload-wrapper input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%; height: 100%;
+    z-index: 2;
+  }
+
+  /* ── PORTFOLIO ITEM UPLOAD ── */
+  .portfolio-item input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%; height: 100%;
+    z-index: 2;
+  }
+
+  /* ── EDIT HINTS ── */
+  [contenteditable] {
+    outline: none;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  [contenteditable]:hover { background: rgba(201,168,76,0.04); }
+  [contenteditable]:focus { background: rgba(201,168,76,0.07); }
+
+  .edit-hint {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--gold);
+    padding: 12px 20px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    z-index: 100;
+    animation: fadeIn 1s 1s both;
+  }
+  .edit-hint span { color: var(--gold); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.8s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-name { animation: fadeUp 0.8s 0.1s both; }
+  .hero-tagline { animation: fadeUp 0.8s 0.25s both; }
+  .hero-stats { animation: fadeUp 0.8s 0.4s both; }
+  .hero-tag { animation: fadeUp 0.8s 0s both; }
+
+  @media (max-width: 700px) {
+    .about-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .brands-list { grid-template-columns: 1fr 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:first-child { grid-column: span 1; aspect-ratio: 4/3; }
+    .hero-stats { gap: 28px; }
+    .hero-contact { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- EDIT HINT -->
+<div class="edit-hint">✦ Click any text to <span>edit</span> · Click images to <span>upload</span></div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container" style="position:relative">
+    <div class="hero-contact">
+      <a href="mailto:hello@yourname.com" contenteditable>hello@yourname.com</a>
+    </div>
+    <div class="hero-tag">Media Kit · 2025</div>
+    <h1 class="hero-name">
+      <span contenteditable>YOUR</span>
+      <span contenteditable>NAME</span>
+    </h1>
+    <p class="hero-tagline" contenteditable>Brand Identity Designer crafting logos & visual systems that make businesses unforgettable.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" contenteditable>50+</div>
+        <div class="stat-label">Brands Designed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" contenteditable>8K</div>
+        <div class="stat-label">Instagram Followers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" contenteditable>98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" contenteditable>5yr</div>
+        <div class="stat-label">Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="photo-upload-wrapper">
+        <div class="about-photo-placeholder" id="photoBox">
+          <div class="upload-icon">⬆</div>
+          <div>Upload Your Photo</div>
+          <div style="font-size:10px; color:#444; letter-spacing:0.05em">Click to browse</div>
+          <img id="photoImg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;">
+        </div>
+        <input type="file" accept="image/*" onchange="previewPhoto(this)" title="Upload profile photo">
+      </div>
+      <div class="about-bio">
+        <p class="bio-text" contenteditable>
+          I'm <strong>Your Name</strong>, a brand identity designer based in <strong>Your City</strong>. I help ambitious startups and established businesses build visual identities that are bold, strategic, and built to last.
+        </p>
+        <p class="bio-text" contenteditable>
+          My process blends deep brand strategy with sharp visual execution — every mark I create is rooted in meaning, not just aesthetics.
+        </p>
+        <div class="skill-pills">
+          <div class="pill gold" contenteditable>Logo Design</div>
+          <div class="pill" contenteditable>Brand Strategy</div>
+          <div class="pill" contenteditable>Visual Systems</div>
+          <div class="pill" contenteditable>Typography</div>
+          <div class="pill" contenteditable>Art Direction</div>
+          <div class="pill" contenteditable>Packaging</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES & PRICING ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Services & Pricing</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">◈</div>
+        <div class="service-name" contenteditable>Brand Identity</div>
+        <div class="service-desc" contenteditable>Complete brand identity system: logo suite, color palette, typography, brand guidelines, and asset library.</div>
+        <div class="service-price" contenteditable>Starting at $2,500</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◉</div>
+        <div class="service-name" contenteditable>Logo Design</div>
+        <div class="service-desc" contenteditable>Strategic logo design with 3 concept directions, unlimited revisions, and all final file formats.</div>
+        <div class="service-price" contenteditable>Starting at $800</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◎</div>
+        <div class="service-name" contenteditable>Brand Refresh</div>
+        <div class="service-desc" contenteditable>Modernize your existing brand while preserving brand equity. Ideal for businesses ready to level up.</div>
+        <div class="service-price" contenteditable>Starting at $1,200</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTFOLIO / RECENT WORK ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Recent Work</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item" onclick="triggerUpload(this)">
+        <input type="file" accept="image/*" onchange="previewPortfolio(this)" style="display:none">
+        <div class="upload-icon">+</div>
+        <div>Featured Project — Upload Image</div>
+        <div class="portfolio-label" contenteditable>Project Name · Client Name</div>
+        <img style="display:none">
+      </div>
+      <div class="portfolio-item" onclick="triggerUpload(this)">
+        <input type="file" accept="image/*" onchange="previewPortfolio(this)" style="display:none">
+        <div class="upload-icon">+</div>
+        <div>Upload Project</div>
+        <div class="portfolio-label" contenteditable>Project Name · Client Name</div>
+        <img style="display:none">
+      </div>
+      <div class="portfolio-item" onclick="triggerUpload(this)">
+        <input type="file" accept="image/*" onchange="previewPortfolio(this)" style="display:none">
+        <div class="upload-icon">+</div>
+        <div>Upload Project</div>
+        <div class="portfolio-label" contenteditable>Project Name · Client Name</div>
+        <img style="display:none">
+      </div>
+      <div class="portfolio-item" onclick="triggerUpload(this)">
+        <input type="file" accept="image/*" onchange="previewPortfolio(this)" style="display:none">
+        <div class="upload-icon">+</div>
+        <div>Upload Project</div>
+        <div class="portfolio-label" contenteditable>Project Name · Client Name</div>
+        <img style="display:none">
+      </div>
+      <div class="portfolio-item" onclick="triggerUpload(this)">
+        <input type="file" accept="image/*" onchange="previewPortfolio(this)" style="display:none">
+        <div class="upload-icon">+</div>
+        <div>Upload Project</div>
+        <div class="portfolio-label" contenteditable>Project Name · Client Name</div>
+        <img style="display:none">
+      </div>
+    </div>
+
+    <!-- Additional files upload -->
+    <div class="upload-zone" onclick="document.getElementById('extraFiles').click()">
+      <input type="file" id="extraFiles" multiple accept=".pdf,.jpg,.png,.zip" onchange="handleFiles(this)" style="pointer-events:none">
+      <div class="upload-zone-text">⬆ Attach <span>case studies, decks, or deliverable samples</span></div>
+      <div class="upload-zone-sub">PDF · JPG · PNG · ZIP — Multiple files supported</div>
+    </div>
+    <div class="uploaded-files" id="fileList"></div>
+  </div>
+</section>
+
+<!-- ── BRANDS WORKED WITH ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Brands I've Worked With</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="brands-list">
+      <div class="brand-item">
+        <div class="brand-name" contenteditable>Brand One</div>
+        <div class="brand-type" contenteditable>Industry · Location</div>
+        <div class="brand-deliverable" contenteditable>Full Brand Identity</div>
+      </div>
+      <div class="brand-item">
+        <div class="brand-name" contenteditable>Brand Two</div>
+        <div class="brand-type" contenteditable>Industry · Location</div>
+        <div class="brand-deliverable" contenteditable>Logo Redesign</div>
+      </div>
+      <div class="brand-item">
+        <div class="brand-name" contenteditable>Brand Three</div>
+        <div class="brand-type" contenteditable>Industry · Location</div>
+        <div class="brand-deliverable" contenteditable>Visual System</div>
+      </div>
+      <div class="brand-item">
+        <div class="brand-name" contenteditable>Brand Four</div>
+        <div class="brand-type" contenteditable>Industry · Location</div>
+        <div class="brand-deliverable" contenteditable>Brand Refresh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">What Clients Say</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote" contenteditable>Working with [Your Name] was a game-changer. They didn't just design a logo — they gave our brand a soul. The process was smooth, strategic, and the results exceeded every expectation.</div>
+        <div class="testimonial-author">
+          <div class="author-name" contenteditable>Client Name</div>
+          <div class="author-role" contenteditable>CEO, Company Name</div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote" contenteditable>Incredibly talented and easy to work with. Our rebrand generated so much positive feedback from customers — we saw a measurable jump in brand recognition within weeks.</div>
+        <div class="testimonial-author">
+          <div class="author-name" contenteditable>Client Name</div>
+          <div class="author-role" contenteditable>Founder, Company Name</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-eyebrow">Ready to collaborate?</div>
+    <div class="cta-title">LET'S BUILD<br>SOMETHING <em>ICONIC</em></div>
+    <div class="cta-sub" contenteditable>Available for projects starting from [Month Year] · Worldwide</div>
+    <a href="mailto:hello@yourname.com" class="cta-btn" contenteditable>Get In Touch</a>
+  </div>
+</section>
+
+<script>
+  // Photo preview
+  function previewPhoto(input) {
+    if (input.files && input.files[0]) {
+      const img = document.getElementById('photoImg');
+      img.src = URL.createObjectURL(input.files[0]);
+      img.style.display = 'block';
+      document.querySelector('.about-photo-placeholder .upload-icon').style.display = 'none';
+      document.querySelector('.about-photo-placeholder div:nth-child(2)').style.display = 'none';
+    }
+  }
+
+  // Portfolio upload trigger
+  function triggerUpload(item) {
+    const input = item.querySelector('input[type="file"]');
+    if (input) input.click();
+  }
+
+  // Portfolio preview
+  function previewPortfolio(input) {
+    if (input.files && input.files[0]) {
+      const item = input.closest('.portfolio-item');
+      const img = item.querySelector('img');
+      img.src = URL.createObjectURL(input.files[0]);
+      img.style.display = 'block';
+      item.querySelector('.upload-icon').style.display = 'none';
+      const text = item.querySelectorAll('div:not(.portfolio-label):not(.upload-icon)');
+      text.forEach(t => { if (t !== item.querySelector('.portfolio-label')) t.style.display = 'none'; });
+      item.querySelector('.portfolio-label').style.opacity = '1';
+    }
+  }
+
+  // File attachments
+  function handleFiles(input) {
+    const list = document.getElementById('fileList');
+    Array.from(input.files).forEach(file => {
+      const tag = document.createElement('div');
+      tag.className = 'uploaded-file';
+      tag.innerHTML = `📄 ${file.name} <span class="remove" onclick="this.parentElement.remove()">×</span>`;
+      list.appendChild(tag);
+    });
+  }
+</script>
+</body>
+</html>
